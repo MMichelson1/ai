@@ -4513,7 +4513,7 @@ const PPTX_BODY = [
 '    const gap = s.photo ? 0.35 : 0.5; const cw = (width - gap * (n - 1)) / n;',
 '    s.columns.forEach(function (col, i) {',
 '      const cx = left + i * (cw + gap), colColor = YARN[(YARN.indexOf(accent) + i * 2 + 7) % YARN.length];',
-'      slide.addText(col.head, { x: cx, y: top, w: cw, h: 0.55, fontFace: "Calibri", fontSize: (s.photo && col.head.length > 16) ? 18 : (s.photo ? 22 : 24), bold: true, color: colColor, fit: "shrink" });',
+'      slide.addText(col.head, { x: cx, y: top, w: cw, h: 0.55, fontFace: "Calibri", fontSize: s.photo ? (s.columns.some(function (c) { return c.head.length > 16; }) ? 20 : 22) : 24, bold: true, color: colColor, fit: "shrink" });',
 '      bar(slide, cx, top + 0.58, cw, 0.03, colColor);',
 '      bulletText(slide, col.items, cx, top + 0.75, cw, 7.1 - top - 0.75, C.text2, s.photo ? 18 : bodySize(col.items, 22, 20));',
 '    });',
