@@ -4242,10 +4242,10 @@ async function renderGraphicTexture(fmtKey, opts){
 
   if(!wide){
     const maxW=F.w-2*m-20, fit=gfxFitLines(ctx, prof, maxW, 132, 68, 3);
-    const lh=Math.round(fit.S*1.06), seriesS=Math.round(Math.max(44, fit.S*0.42));
+    const lh=Math.round(fit.S*1.06), seriesS=Math.round(Math.max(60, fit.S*0.54));
     const blockH=seriesS*1.5 + fit.lines.length*lh + 40 + (dateLine?72:0) + (city?50:0);
     const areaTop=m+150, areaBot=(bandH?bandTop:F.h-m)-30;
-    let y=Math.max(areaTop, areaTop+((areaBot-areaTop)-blockH)/2) + seriesS;
+    let y=Math.max(areaTop-60, areaTop+((areaBot-areaTop)-blockH)/2-60) + seriesS;  // one line higher than centered
     ctx.textAlign="center"; ctx.textBaseline="alphabetic";
     ctx.fillStyle=G.soft; ctx.font=GF_SANS(600,seriesS); ft(series, F.w/2, y);
     y+=Math.round(seriesS*0.5);
