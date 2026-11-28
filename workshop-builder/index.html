@@ -3647,7 +3647,9 @@ function gfxHash(s){ let h=2166136261; for(const ch of String(s)) { h^=ch.charCo
 function gfxSeedKey(){ return state.audience==="__custom__" ? (state.customName||"custom") : (primaryName()+"|"+(state.audience2||"")); }
 function gfxLeadIndex(){
   const g=state.gfx||{}; const k=THREADS.findIndex(t=>t.key===g.color);
-  return k>=0 ? k : gfxHash(gfxSeedKey()) % THREADS.length;
+  if(k>=0) return k;
+  // Auto: the textured look defaults to teal green; the old illustrated look still varies by audience
+  return (g.style||"texture")!=="scene" ? THREADS.findIndex(t=>t.key==="teal") : gfxHash(gfxSeedKey()) % THREADS.length;
 }
 function gfxLead(){ return THREADS[gfxLeadIndex()]; }
 function gfxTint(hex,t){ const n=parseInt(hex.slice(1),16), r=n>>16, g=(n>>8)&255, b=n&255; const m=v=>Math.round(v+(255-v)*t); return "rgb("+m(r)+","+m(g)+","+m(b)+")"; }
