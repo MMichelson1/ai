@@ -2672,11 +2672,10 @@ function buildModel(){
   // Who is the lead instructor (right after the title)
   if(/michelson/i.test(state.lead.name||"")){
     S.push({kind:"content", part:"p1", title:"Who Is "+state.lead.name,
-      bullets:[
-        "Founder, The AI Collective Atlanta Chapter",
-        "Region Director, The AI Collective Southeast",
-        "Head of Revenue, The AI Collective Global Leadership Team",
-        "Founder, Threads Marketing Strategy: research and strategy for Google, Microsoft, IBM, Walmart, Coca-Cola, and Pfizer"
+      columns:[
+        {head:"The AI Collective", items:["Founder, Atlanta Chapter","Region Director, Southeast","Head of Revenue, Global Leadership Team"]},
+        {head:"Builder", items:["CEO of Threads, incubating Stitchs","Created 7 companies in marketing research and advertising","Created 4 trade associations","Ran CX Forums conferences for 10 years"]},
+        {head:"Off Stage", items:["Musician and performer, Pink Zeppelin","Dad"]}
       ],
       note:"Keep it to a minute. The point is not the titles, it is why you can help them: you translate technology into plain English, and you have watched what works for real customers across many industries."});
   }
