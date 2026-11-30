@@ -2673,9 +2673,9 @@ function buildModel(){
   if(/michelson/i.test(state.lead.name||"")){
     S.push({kind:"content", part:"p1", title:"Who Is "+state.lead.name, subtitle:"On a mission to help people understand each other", footer:"Clients include IBM, Microsoft, Google, Samsung, LG, HP, Coca-Cola, Walmart,\nKroger, Publix, Johnson & Johnson, Eli Lilly, GSK, AGCO, and Ritz-Carlton", photo:MARK_HEADSHOT, photoRatio:MARK_HEADSHOT_RATIO,
       columns:[
-        {head:"The AI Collective", items:["Founder, Atlanta Chapter","Region Director, Southeast","Head of Revenue, Global Leadership Team"]},
-        {head:"Lifelong Entrepreneur", items:["CEO of Threads, incubating Stitchs","Created 7 companies in marketing research and advertising, sold 4","Created 4 trade associations","Ran CX Forums conferences for 10 years"]},
-        {head:"After Hours", items:["Curious wanderer","Musician and performer, Pink Zeppelin","Dad"]}
+        {head:"The AI Collective", w:0.95, items:["Founder, Atlanta Chapter","Region Director, Southeast","Head of Revenue, Global Leadership Team"]},
+        {head:"Lifelong Entrepreneur", w:1.5, items:["CEO of Threads, incubating Stitchs","Created 7 companies in marketing research and advertising, sold 4","Created 4 trade associations","Founder, CX Forums: conferences in 8 markets a year, New York, Chicago, Boston, Dallas, Nashville, Austin, Atlanta, and DC"]},
+        {head:"After Hours", w:0.85, items:["Curious wanderer","Musician and performer, Pink Zeppelin","Dad"]}
       ],
       note:"Keep it to a minute. The point is not the titles, it is why you can help them: you translate technology into plain English, and you have watched what works for real customers across many industries."});
   }
@@ -4370,7 +4370,7 @@ function pptxSlides(model){
   return model.map(s=>({
     kind:s.kind, part:s.part, accent:s.accent||null, title:clean(s.title), subtitle:s.subtitle?clean(s.subtitle):null,
     bullets:s.bullets?s.bullets.map(clean):null,
-    columns:s.columns?s.columns.map(col=>({head:clean(col.head), items:col.items.map(clean)})):null,
+    columns:s.columns?s.columns.map(col=>({head:clean(col.head), items:col.items.map(clean), w:col.w||1})):null,
     table:s.table?{headers:s.table.headers.map(clean), rows:s.table.rows.map(r=>r.map(clean))}:null,
     footer:s.footer?clean(s.footer):null,
     photo:s.photo||null, photoRatio:s.photoRatio||null
@@ -4510,12 +4510,16 @@ const PPTX_BODY = [
 '  if (s.photo) { const pw = 2.9, ph = pw * (s.photoRatio || 1); slide.addImage({ data: s.photo, x: 0.6, y: top + 0.1, w: pw, h: ph }); left = 0.6 + pw + 0.5; width = 12.73 - left; }',
 '  if (s.columns) {',
 '    const n = s.columns.length;',
-'    const gap = s.photo ? 0.35 : 0.5; const cw = (width - gap * (n - 1)) / n;',
+'    const gap = s.photo ? 0.35 : 0.5;',
+'    const wsum = s.columns.reduce(function (a, c) { return a + (c.w || 1); }, 0), avail = width - gap * (n - 1);',
+'    let cx = left;',
 '    s.columns.forEach(function (col, i) {',
-'      const cx = left + i * (cw + gap), colColor = YARN[(YARN.indexOf(accent) + i * 2 + 7) % YARN.length];',
+'      const cw = avail * (col.w || 1) / wsum, colColor = YARN[(YARN.indexOf(accent) + i * 2 + 7) % YARN.length];',
+'      if (i > 0) cx += gap;',
 '      slide.addText(col.head, { x: cx, y: top, w: cw, h: 0.55, fontFace: "Calibri", fontSize: s.photo ? (s.columns.some(function (c) { return c.head.length > 16; }) ? 20 : 22) : 24, bold: true, color: colColor, fit: "shrink" });',
 '      bar(slide, cx, top + 0.58, cw, 0.03, colColor);',
 '      bulletText(slide, col.items, cx, top + 0.75, cw, (s.footer ? 6.4 : 7.1) - top - 0.75, C.text2, s.photo ? (s.footer ? 16 : 18) : bodySize(col.items, 22, 20));',
+'      cx += cw;',
 '    });',
 '  } else if (s.bullets) {',
 '    bulletText(slide, s.bullets, 0.6, top + 0.05, 12.13, (s.footer ? 6.45 : 7.1) - top, C.text2, bodySize(s.bullets, 26, 22));',
