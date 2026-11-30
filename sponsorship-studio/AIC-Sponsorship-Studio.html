@@ -1963,7 +1963,16 @@ function renderDocs(){
         <input value="${esc(agr.descr)}" placeholder="${esc(prop.items.map(i=>i.label).join(', '))}" onchange="agr.descr=this.value"></div>
     </div>
     <div class="eyebrow" style="margin-top:18px">Invoice payment link</div>
-    <div class="fg"><label>Payment link for this invoice (https only)</label><input value="${esc(prop.payLink||'')}" placeholder="Paste the invoice link from the regional office" onchange="prop.payLink=this.value.trim();renderDocs()"></div>
+    <div class="fg" style="max-width:420px"><label>Is this a sponsor or a donor?</label>
+      <div class="seg">
+        <button class="${dealStream()==='commercial'?'active':''}" onclick="agr.stream='commercial';renderDocs()">Sponsor (commercial)</button>
+        <button class="${dealStream()==='nonprofit'?'active':''}" onclick="agr.stream='nonprofit';renderDocs()">Donor (nonprofit)</button>
+      </div></div>
+    <div class="ibox" style="font-size:12.5px;margin:8px 0">${dealStream()==='nonprofit'
+      ?'<strong>Donor.</strong> The gift supports free AI education for the public. It goes to our nonprofit account through the fiscal sponsor, so use the <strong>donation link</strong>. Donors get thanks and recognition, never advertising or sales lists.'
+      :'<strong>Sponsor.</strong> A business paying for visibility with our members: logo, mentions, and sign-up lists at some levels. It goes to our commercial account, so use the <strong>sponsor payment link</strong>.'}
+      The two accounts are separate. Never put a donor on the sponsor link or a sponsor on the donation link.</div>
+    <div class="fg"><label>${dealStream()==='nonprofit'?'Donation link from the regional office (https only)':'Sponsor payment link from the regional office (https only)'}</label><input value="${esc(prop.payLink||'')}" placeholder="Paste the link the regional office gave you" onchange="prop.payLink=this.value.trim();renderDocs()"></div>
     ${prop.payLink&&!safePayLink(prop.payLink)?`<div class="ibox warn">That doesn't look like a secure https link. It won't appear on the invoice.</div>`:''}
     <p style="font-size:11.5px;color:var(--mut);margin:4px 0 0">Only a link goes here. Never enter account or routing numbers anywhere in the Studio.</p>
     <div class="eyebrow" style="margin-top:18px">Event production (scope of work)</div>
@@ -2046,8 +2055,8 @@ function invoiceDoc(){
         <tr class="doc-total"><td colspan="2">${t('total')}</td><td class="r num">${fmt(net)}</td></tr>
       </tbody></table></div>
       <h3>Payment</h3>
-      ${pay?`<p>Pay securely online through our payment page:</p>
-      <p><a class="btn btn-pri" href="${esc(pay)}" target="_blank" rel="noopener" style="text-decoration:none">Pay this invoice</a></p>
+      ${pay?`<p>${dealStream()==='nonprofit'?'Give securely online through our nonprofit donation page. Your receipt comes from our fiscal sponsor.':'Pay securely online through our payment page:'}</p>
+      <p><a class="btn btn-pri" href="${esc(pay)}" target="_blank" rel="noopener" style="text-decoration:none">${dealStream()==='nonprofit'?'Make this gift':'Pay this invoice'}</a></p>
       <p style="font-size:11.5px;word-break:break-all">${esc(pay)}</p>
       <p>Please pay only through this link. We never send bank account details by email or text.</p>`
       :`<p>You will receive a secure payment link for this invoice from The AI Collective Southeast regional office. Please pay only through that link. We never send bank account details by email or text.</p>`}
