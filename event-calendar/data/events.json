@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T00:09:25.003Z",
+  "generatedAt": "2026-11-30T02:31:47.953Z",
   "sample": false,
   "markets": {
     "atlanta": {
@@ -20,8 +20,8 @@
       "type": "luma-calendar",
       "aic": true,
       "status": "ok",
-      "count": 4,
-      "lastChecked": "2026-11-30T00:09:25.003Z",
+      "count": 3,
+      "lastChecked": "2026-11-30T02:31:47.953Z",
       "note": ""
     },
     {
@@ -32,7 +32,7 @@
       "aic": false,
       "status": "needs-setup",
       "count": 0,
-      "lastChecked": "2026-11-30T00:09:27.917Z",
+      "lastChecked": "2026-11-30T02:31:49.013Z",
       "note": "Get the section's public iCal feed URL from events.vtools.ieee.org (Events → Export/iCal for the Atlanta Section), paste it into 'url', then set enabled:true."
     },
     {
@@ -43,7 +43,7 @@
       "aic": false,
       "status": "needs-setup",
       "count": 0,
-      "lastChecked": "2026-11-30T00:09:27.917Z",
+      "lastChecked": "2026-11-30T02:31:49.013Z",
       "note": "Any Meetup group exposes an iCal feed at https://www.meetup.com/<group-slug>/events/ical/ — add one source entry per local AI group and set enabled:true."
     },
     {
@@ -54,7 +54,7 @@
       "aic": false,
       "status": "needs-setup",
       "count": 0,
-      "lastChecked": "2026-11-30T00:09:27.917Z",
+      "lastChecked": "2026-11-30T02:31:49.013Z",
       "note": "Most university event calendars (Localist, Google Calendar) publish an ICS feed — paste it here. AI keyword filtering is applied automatically."
     },
     {
@@ -65,7 +65,7 @@
       "aic": false,
       "status": "needs-setup",
       "count": 0,
-      "lastChecked": "2026-11-30T00:09:27.917Z",
+      "lastChecked": "2026-11-30T02:31:49.013Z",
       "note": "Eventbrite retired public event search; per-organizer listings work via their free API. Add EVENTBRITE_TOKEN as a repo secret and organizer IDs here — see README."
     },
     {
@@ -76,7 +76,7 @@
       "aic": false,
       "status": "manual",
       "count": 0,
-      "lastChecked": "2026-11-30T00:09:27.917Z",
+      "lastChecked": "2026-11-30T02:31:49.013Z",
       "note": "LinkedIn and Facebook publish no feeds. Chapter leads add validated in-person events to data/manual-events.json via pull request; each entry must link to a live listing on a trusted site."
     },
     {
@@ -87,7 +87,7 @@
       "aic": true,
       "status": "ok",
       "count": 11,
-      "lastChecked": "2026-11-30T00:09:27.917Z",
+      "lastChecked": "2026-11-30T02:31:49.013Z",
       "note": ""
     }
   ],
@@ -300,25 +300,6 @@
       "price": "check",
       "capacity": null,
       "market": "global"
-    },
-    {
-      "id": "evt-tQXanlKrow7Ptmx@events.lu.ma",
-      "title": "Atlanta AI Day: From AI Pilots to the Agentic Enterprise",
-      "start": "2026-12-10T13:00:00.000Z",
-      "end": "2026-12-10T21:30:00.000Z",
-      "allDay": false,
-      "tz": "America/New_York",
-      "location": "Life Time Work Sandy Springs, 5600 Roswell Road, Sandy Springs, GA 30342",
-      "lat": null,
-      "lon": null,
-      "organizer": "The AI Collective — Atlanta",
-      "url": "https://lu.ma/aicatl",
-      "sourceDomain": "lu.ma",
-      "aic": true,
-      "type": "meetup",
-      "price": "check",
-      "capacity": null,
-      "market": "atlanta"
     },
     {
       "id": "evt-EfobJsTLT0IiXV0@events.lu.ma",
