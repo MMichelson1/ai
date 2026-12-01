@@ -2137,7 +2137,9 @@ function loadStore(){ try{ const o=JSON.parse(localStorage.getItem(LS_KEY)||"{}"
   // "Marketing Professionals" was renamed "Digital Marketing Professionals"; move saved ICP edits once.
   if(o.overrides && o.overrides["Marketing Professionals"]){ if(!o.overrides["Digital Marketing Professionals"]) o.overrides["Digital Marketing Professionals"]=o.overrides["Marketing Professionals"]; delete o.overrides["Marketing Professionals"]; try{ localStorage.setItem(LS_KEY, JSON.stringify(o)); }catch(e){} }
   return o; }catch(e){ return {}; } }
-function saveStore(o){ try{ localStorage.setItem(LS_KEY, JSON.stringify(o)); }catch(e){} }
+function saveStore(o){
+  try{ const txt=JSON.stringify(o); localStorage.setItem(LS_KEY, txt); if(localStorage.getItem(LS_KEY)!==txt) throw new Error("not kept"); return true; }
+  catch(e){ toast("This browser would not save. Use Export backup to keep your work."); return false; } }
 function customAudList(){ return (loadStore().customAudiences)||[]; }
 // ----- custom tools & categories (user-added; new tools ship constantly) -----
 // Built-in behavior kinds -> friendly label. A tool's category maps to one of
@@ -2217,13 +2219,13 @@ function applyWorkshop(cfg){
   }
 }
 function savedWorkshops(){ return (loadStore().savedWorkshops)||[]; }
-function saveWorkshopsList(list){ const s=loadStore(); s.savedWorkshops=list; saveStore(s); }
+function saveWorkshopsList(list){ const s=loadStore(); s.savedWorkshops=list; return saveStore(s); }
 function saveWorkshopAs(name){
   name=(name||"").trim(); if(!name){ toast("Name the workshop first"); return false; }
   const list=savedWorkshops(); const i=list.findIndex(w=>w.name.toLowerCase()===name.toLowerCase());
   const entry={name, savedAt:Date.now(), config:captureWorkshop()};
   if(i>=0) list[i]=entry; else list.push(entry);
-  saveWorkshopsList(list); return true;
+  return saveWorkshopsList(list);
 }
 function loadWorkshopByName(name){ const w=savedWorkshops().find(x=>x.name===name); if(!w) return; applyWorkshop(w.config); rerenderAll(); }
 function deleteWorkshop(name){ saveWorkshopsList(savedWorkshops().filter(x=>x.name!==name)); rerenderAll(); }
@@ -2326,6 +2328,31 @@ function nn(){ const g=state.guests.filter(x=>x.name.trim()); return g; }
 function guestsFor(kind){ return state.guests.filter(g=>g.name.trim() && g[kind]); }
 function deepTools(){ return state.deep.filter(t=>state.include[t]); }
 
+// In-page dialogs. The browser's own prompt() and confirm() are blocked inside Claude,
+// which silently broke Save, Delete, and Remove there. These work everywhere.
+function wbDialog(msg, defVal, okLabel){
+  return new Promise(resolve=>{
+    const bg=document.createElement("div");
+    bg.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px";
+    const box=document.createElement("div");
+    box.style.cssText="background:var(--surface,#fff);color:var(--text,#222);border:1px solid var(--border-strong,#ccc);border-radius:12px;padding:18px;max-width:420px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.3);font:inherit";
+    const m=document.createElement("div"); m.textContent=msg; m.style.cssText="margin-bottom:12px;font-weight:600"; box.appendChild(m);
+    let inp=null;
+    if(defVal!==undefined){ inp=document.createElement("input"); inp.type="text"; inp.value=defVal||""; inp.style.cssText="width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid var(--border-strong,#bbb);background:var(--field,#fff);color:var(--text,#222);border-radius:8px;font:inherit;margin-bottom:12px"; box.appendChild(inp); }
+    const row=document.createElement("div"); row.style.cssText="display:flex;gap:8px;justify-content:flex-end";
+    const no=document.createElement("button"); no.className="btn ghost sm"; no.textContent="Cancel";
+    const ok=document.createElement("button"); ok.className="btn primary sm"; ok.textContent=okLabel||"OK";
+    row.appendChild(no); row.appendChild(ok); box.appendChild(row); bg.appendChild(box); document.body.appendChild(bg);
+    const done=v=>{ bg.remove(); resolve(v); };
+    no.onclick=()=>done(inp?null:false);
+    ok.onclick=()=>done(inp?inp.value:true);
+    bg.onclick=e=>{ if(e.target===bg) done(inp?null:false); };
+    box.onkeydown=e=>{ if(e.key==="Enter") ok.click(); if(e.key==="Escape") no.click(); };
+    setTimeout(()=>{ (inp||ok).focus(); if(inp) inp.select(); },30);
+  });
+}
+const wbAsk=(msg,def)=>wbDialog(msg, def===undefined?"":def, "Save");
+const wbConfirm=(msg,label)=>wbDialog(msg, undefined, label||"Yes");
 function toast(msg){
   const t=$("#toast"); t.textContent=msg; t.setAttribute("data-on","1");
   clearTimeout(toast._t); toast._t=setTimeout(()=>t.removeAttribute("data-on"),1600);
@@ -3763,7 +3790,7 @@ function logoPicker(target){
   box.appendChild(seg);
   const row=el("div"); row.style.cssText="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center";
   row.appendChild(logoUploadButton(null,target));
-  if(cur.indexOf("upl:")===0 && !BUILTIN_LOGOS.some(L=>"upl:"+L.id===cur)){ const id=cur.slice(4); const del=el("button","btn ghost sm","Remove this logo"); del.onclick=()=>{ if(confirm("Remove this uploaded logo from the library?")) removeLogo(id); }; row.appendChild(del); }
+  if(cur.indexOf("upl:")===0 && !BUILTIN_LOGOS.some(L=>"upl:"+L.id===cur)){ const id=cur.slice(4); const del=el("button","btn ghost sm","Remove this logo"); del.onclick=()=>{ wbConfirm("Remove this uploaded logo from the library?","Remove").then(ok=>{ if(ok) removeLogo(id); }); }; row.appendChild(del); }
   box.appendChild(row);
   if(target==="brand"){
     const h=el("div","hint"); h.style.marginTop="6px";
@@ -4994,13 +5021,14 @@ function buildForm(){
     const saveBtn=el("button","btn primary sm","Save current…"); saveBtn.style.flex="0 0 auto";
     saveBtn.onclick=()=>{
       const def = audLabel() ? ("AI Fundamentals for "+audLabel()) : "My workshop";
-      const name = prompt("Save this workshop as:", def);
-      if(name!==null && saveWorkshopAs(name)){ toast("Saved: "+name.trim()); rerenderAll(); }
+      wbAsk("Save this workshop as:", def).then(name=>{
+        if(name!==null && saveWorkshopAs(name)){ toast("Saved on this device: "+name.trim()); rerenderAll(); }
+      });
     };
     row.appendChild(saveBtn);
     if(saved.length){
       const del=el("button","btn ghost sm","Delete…"); del.style.flex="0 0 auto";
-      del.onclick=()=>{ if(sel.value && confirm('Delete saved workshop "'+sel.value+'"?')){ deleteWorkshop(sel.value); toast("Deleted"); } else if(!sel.value){ toast("Pick a workshop to delete"); } };
+      del.onclick=()=>{ if(!sel.value){ toast("Pick a workshop to delete"); return; } const n=sel.value; wbConfirm('Delete saved workshop "'+n+'"?',"Delete").then(ok=>{ if(ok){ deleteWorkshop(n); toast("Deleted"); } }); };
       row.appendChild(del);
     }
     bar.appendChild(row);
@@ -5246,7 +5274,7 @@ function buildForm(){
         csTa.rows=6; box.appendChild(fld("Case studies (one per line)", csTa, "Title :: real or made up :: story sentences split with | :: lesson :: source link"));
         if(state.method && METHODS[state.audience==="__custom__"?"":primaryName()]){
           const rs=el("button","btn ghost sm","Reset to the default for this audience");
-          rs.onclick=()=>{ if(confirm("Replace your edits with the default way of thinking?")){ state.method=null; rerenderAll(); } };
+          rs.onclick=()=>{ wbConfirm("Replace your edits with the default way of thinking?","Replace").then(ok=>{ if(ok){ state.method=null; rerenderAll(); } }); };
           box.appendChild(rs);
         }
       }
@@ -5333,7 +5361,7 @@ function buildForm(){
       row.appendChild(dd);
       if(removable){
         const rm=el("button","rm","×"); rm.title="Remove this tool"; rm.style.cssText="border:none;background:transparent;color:var(--faint);cursor:pointer;font-size:16px;line-height:1;padding:2px 5px;border-radius:5px;margin-left:2px";
-        rm.onclick=()=>{ if(confirm('Remove "'+t+'" from your tools?')) removeCustomTool(t); };
+        rm.onclick=()=>{ wbConfirm('Remove "'+t+'" from your tools?',"Remove").then(ok=>{ if(ok) removeCustomTool(t); }); };
         row.appendChild(rm);
       }
       return row;
@@ -5447,7 +5475,7 @@ function buildForm(){
     t.style.minHeight="220px"; t.style.fontFamily="var(--mono)"; t.style.fontSize="12px";
     body.appendChild(fld("My me.md", t, "Edit freely - saved in this browser. Appears in full on the Facilitator tab and its download."));
     const reset=el("button","btn ghost sm","Restore default me.md"); reset.style.marginTop="4px";
-    reset.onclick=()=>{ if(confirm("Replace the me.md with the built-in default?")){ state.facMemd=FAC_MEMD_DEFAULT; persistFacilitator(); rerenderAll(); } };
+    reset.onclick=()=>{ wbConfirm("Replace the me.md with the built-in default?","Replace").then(ok=>{ if(ok){ state.facMemd=FAC_MEMD_DEFAULT; persistFacilitator(); rerenderAll(); } }); };
     body.appendChild(reset);
   }));
 
@@ -5513,8 +5541,8 @@ $("#genBtn").onclick=()=>{
   if(!state.audience){ toast("Pick an audience first"); return; }
   renderTabs(); renderOutput(); toast("All deliverables generated");
 };
-$("#resetBtn").onclick=()=>{
-  if(!confirm("Clear all fields and start over?")) return;
+$("#resetBtn").onclick=async ()=>{
+  if(!(await wbConfirm("Clear all fields and start over?","Clear"))) return;
   state.audience=""; state.audience2=""; state.label=""; state.noun=""; state.customName=""; state.icp=null; state.date=""; state.venue=VENUE_DEFAULT; state.seats=SEATS_DEFAULT;
   state.guests=[]; state.include={}; state.deep=[]; state.angle="";
   state.maven={on:false,title:"",start:"",price:"",url:""}; state.pocketLink=""; state.attachWorkbook=false; state.gfx=GFX_DEFAULT(); state.activeTab="luma";
