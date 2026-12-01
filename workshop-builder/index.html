@@ -1933,7 +1933,7 @@ const TOOL_CATS = [
   {cat:"Document Intelligence", tools:["Notebook","ChatPDF","PDF.ai"]},
   {cat:"App & Agent Builders", tools:["Claude Artifacts","Bolt","Replit"]},
   {cat:"Automation & Task Delegation", tools:["Claude Cowork","Make.com","Zapier","n8n","Manus"]},
-  {cat:"Assistant Agents", tools:["Muse","ChatGPT Dots","Claude Duet","Hermes Agent","Grok Bot"]},
+  {cat:"Assistant Agents", tools:["Muse","ChatGPT Dots","Claude Duet","Gemini Tasks","Hermes Agent","Grok Bot"]},
   {cat:"Connectors", tools:["Boardy.ai"]},
   {cat:"Writing & Content", tools:["Notion AI","Jasper","Copy.ai","Gamma","Writesonic"]},
   {cat:"Image, Video & Media", tools:["DALL-E","Midjourney","Canva AI","Runway","HeyGen","Sora"]},
@@ -1950,7 +1950,7 @@ const TOOL_KIND = {};
     "Notebook":["docintel","notebooklm"],"ChatPDF":["docintel",null],"PDF.ai":["docintel",null],
     "Claude Artifacts":["builder",null],"Lovable":["builder","lovable"],"Bolt":["builder",null],"Replit":["builder",null],
     "Claude Cowork":["automation","cowork"],"Make.com":["automation",null],"Zapier":["automation",null],"n8n":["automation",null],"Manus":["automation",null],
-    "Muse":["assistant",null],"ChatGPT Dots":["assistant",null],"Claude Duet":["assistant",null],"Hermes Agent":["assistant",null],"Grok Bot":["assistant",null],
+    "Muse":["assistant",null],"ChatGPT Dots":["assistant",null],"Claude Duet":["assistant",null],"Gemini Tasks":["assistant",null],"Hermes Agent":["assistant",null],"Grok Bot":["assistant",null],
     "Boardy.ai":["automation",null],
     "Notion AI":["writing",null],"Jasper":["writing",null],"Copy.ai":["writing",null],"Gamma":["writing",null],"Writesonic":["writing",null],
     "DALL-E":["image",null],"Midjourney":["image",null],"Canva AI":["image",null],"Runway":["image",null],"HeyGen":["image",null],"Sora":["image",null],
@@ -2925,6 +2925,14 @@ function buildModel(){
         "Test it on real work and fix what is off"
       ],
       note:"The build prompt: "+AGENT_PROMPT});
+    S.push({kind:"content", part:"p3", title:"Assistant Agents: AI That Acts For You",
+      bullets:[
+        "An agent takes action. An assistant takes action on your behalf",
+        "Examples: Muse, ChatGPT Dots, Claude Duet, Gemini Tasks, Grok Bot",
+        "Give it context, tell it what to do, and tell it when to stop and what done looks like",
+        "Then iterate: check the result, adjust, and run it again"
+      ],
+      note:"Keep it simple. These are not automation platforms like Make or n8n. They are assistants that run errands across your apps and check with you before anything big goes out."});
   }
 
   if(on("automation")){
@@ -3224,7 +3232,10 @@ function genWorkbookDoc(){
        +p("Give AI instructions and let it complete the task. The instructions are a four-part prompt plus rules. Build a working mini-app with Claude Artifacts or ChatGPT Canvas, or save standing instructions as a Claude Project, Custom GPT, or Gemini Gem. Agents like Claude Cowork run multi-step tasks across your files.")
        +p("<b>Try this one:</b> "+wbEsc(T.agent))
        +pbox("The app-builder prompt",AGENT_PROMPT)
-       +p("<b>Test it on real work.</b> Then fix what is off. It is a machine you direct, so the rules and the review are yours.");
+       +p("<b>Test it on real work.</b> Then fix what is off. It is a machine you direct, so the rules and the review are yours.")
+       +h2("Assistant agents: AI that acts for you")
+       +p("An agent takes action. An assistant takes action on your behalf. Tools like Muse, ChatGPT Dots, Claude Duet, Gemini Tasks, and Grok Bot run errands across your apps, like email, calendar, and research, and check with you before anything big goes out.")
+       +p("<b>How to hand one a job:</b> give it context, tell it what to do, and tell it when to stop and what done looks like. Then iterate. Check the result, adjust, and run it again.");
   }
 
   // AI vs automation, hand-offs, what to avoid
@@ -3299,7 +3310,7 @@ function genWorkbookDoc(){
     if(on("agents")) rows.push(["Claude Artifacts / ChatGPT Canvas","Building a quick working tool or mini-app from instructions."]);
     if(on("agents")||on("automation")) rows.push(["Lovable","Turning a proven idea into a real app other people log into."]);
     if(on("automation")) rows.push(["Zapier / Make","No-code, trigger-based flows: when X happens, do Y."],["n8n","Complex or self-hosted flows with AI steps inside."]);
-    if(on("agents")||on("automation")) rows.push(["Muse / ChatGPT Dots / Claude Duet","An always-on assistant that runs errands across your apps and asks before it acts."]);
+    if(on("agents")||on("automation")) rows.push(["Muse / ChatGPT Dots / Claude Duet / Gemini Tasks","An always-on assistant that runs errands across your apps and asks before it acts."]);
     body+=h1("Which tool for what")
        +'<table class="ct"><tr class="hd"><td>Tool</td><td>Reach for it when&hellip;</td></tr>'
        +rows.map(r=>'<tr><td class="tk">'+wbEsc(r[0])+'</td><td>'+wbEsc(r[1])+'</td></tr>').join("")
