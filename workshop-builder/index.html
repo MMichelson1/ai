@@ -1929,10 +1929,12 @@ const UC_FIELDS = ["claude","gemini","perplexity","notebooklm","cowork","lovable
 const TOOL_CATS = [
   {cat:"Core LLMs", tools:["Claude Code","Claude Chat","ChatGPT","Gemini","Lovable"]},
   {cat:"Research & Discovery", tools:["Perplexity","Elicit","Consensus","You.com","Google Deep Research"]},
-  {cat:"Notetakers & Meeting AI", tools:["Otter.ai","Fireflies.ai","Granola","Fathom","Circleback","Tactiq","Avoma"]},
+  {cat:"Notetakers & Meeting AI", tools:["Otter.ai","Fireflies.ai","Granola","Fathom","Circleback","Tactiq","Avoma","Pocket"]},
   {cat:"Document Intelligence", tools:["Notebook","ChatPDF","PDF.ai"]},
   {cat:"App & Agent Builders", tools:["Claude Artifacts","Bolt","Replit"]},
   {cat:"Automation & Task Delegation", tools:["Claude Cowork","Make.com","Zapier","n8n","Manus"]},
+  {cat:"Assistant Agents", tools:["Muse","ChatGPT Dots","Claude Duet","Gemini Tasks","Hermes Agent","Grok Bot"]},
+  {cat:"Connectors", tools:["Boardy.ai"]},
   {cat:"Writing & Content", tools:["Notion AI","Jasper","Copy.ai","Gamma","Writesonic"]},
   {cat:"Image, Video & Media", tools:["DALL-E","Midjourney","Canva AI","Runway","HeyGen","Sora"]},
   {cat:"Voice & Audio", tools:["ElevenLabs","Whisper","Podcast.ai"]}
@@ -1944,16 +1946,20 @@ const TOOL_KIND = {};
   const m = {
     "Claude Code":["llm","claude"],"Claude Chat":["llm","claude"],"ChatGPT":["llm","claude"],"Gemini":["llm","gemini"],
     "Perplexity":["research","perplexity"],"Elicit":["research",null],"Consensus":["research",null],"You.com":["research",null],"Google Deep Research":["research",null],
-    "Otter.ai":["notetaker",null],"Fireflies.ai":["notetaker",null],"Granola":["notetaker",null],"Fathom":["notetaker",null],"Circleback":["notetaker",null],"Tactiq":["notetaker",null],"Avoma":["notetaker",null],
+    "Otter.ai":["notetaker",null],"Fireflies.ai":["notetaker",null],"Granola":["notetaker",null],"Fathom":["notetaker",null],"Circleback":["notetaker",null],"Tactiq":["notetaker",null],"Avoma":["notetaker",null],"Pocket":["notetaker",null],
     "Notebook":["docintel","notebooklm"],"ChatPDF":["docintel",null],"PDF.ai":["docintel",null],
     "Claude Artifacts":["builder",null],"Lovable":["builder","lovable"],"Bolt":["builder",null],"Replit":["builder",null],
     "Claude Cowork":["automation","cowork"],"Make.com":["automation",null],"Zapier":["automation",null],"n8n":["automation",null],"Manus":["automation",null],
+    "Muse":["assistant",null],"ChatGPT Dots":["assistant",null],"Claude Duet":["assistant",null],"Gemini Tasks":["assistant",null],"Hermes Agent":["assistant",null],"Grok Bot":["assistant",null],
+    "Boardy.ai":["automation",null],
     "Notion AI":["writing",null],"Jasper":["writing",null],"Copy.ai":["writing",null],"Gamma":["writing",null],"Writesonic":["writing",null],
     "DALL-E":["image",null],"Midjourney":["image",null],"Canva AI":["image",null],"Runway":["image",null],"HeyGen":["image",null],"Sora":["image",null],
     "ElevenLabs":["voice",null],"Whisper":["voice",null],"Podcast.ai":["voice",null]
   };
   for(const k in m) TOOL_KIND[k]={kind:m[k][0], field:m[k][1]};
 })();
+// Names that ship built in. Saved custom tools with these names are dropped so they do not show twice.
+const BUILTIN_TOOL_NAMES = new Set(Object.keys(TOOL_KIND).map(n=>n.toLowerCase()));
 
 const ME_MD_SECTIONS = [
   ["Who You Are","Your role, business, and what you do day to day"],
@@ -2033,6 +2039,7 @@ const CRED_BY_KIND = {
   notetaker:"I have run thousands of interviews and VOC sessions. I know what to keep in a transcript and what to throw away.",
   builder:"I build apps and agents with Claude Code for my own practice. I show you what I actually ship.",
   automation:"I built custom research automation before off-the-shelf tools existed. Automating the repetitive work is an old habit.",
+  assistant:"I run my own days with an assistant agent that triages my email and builds my morning brief. I teach what I actually lean on.",
   writing:"I have written for clients and published since college. I know when AI copy works and when it sounds like a robot.",
   image:"I am a lifelong professional musician with synesthesia. I bring a real eye and ear to visual and media tools.",
   voice:"I am a lifelong professional musician. Voice and audio tools sit right in my wheelhouse."
@@ -2141,6 +2148,7 @@ const TOOL_KINDS = [
   ["notetaker","Notetaker & Meeting AI"],
   ["docintel","Document Intelligence"],
   ["automation","Automation & Agents"],
+  ["assistant","Assistant Agents"],
   ["builder","App & Agent Builders"],
   ["writing","Writing & Content"],
   ["image","Image, Video & Media"],
@@ -2161,7 +2169,7 @@ function addCustomCat(label, kind){
   return key;
 }
 // custom tools: {name,cat}. (Older saves used {name,kind} -> read as cat.)
-function customToolList(){ return (loadStore().customTools||[]).map(t=>({name:t.name, cat:t.cat||t.kind||"llm"})); }
+function customToolList(){ return (loadStore().customTools||[]).map(t=>({name:t.name, cat:t.cat||t.kind||"llm"})).filter(t=>t.name && !BUILTIN_TOOL_NAMES.has(String(t.name).toLowerCase())); }
 function saveCustomTools(list){ const s=loadStore(); s.customTools=list; saveStore(s); }
 // Register custom tools into TOOL_KIND so templates, stack roles, and credibility work on them.
 function registerCustomTools(){ customToolList().forEach(t=>{ if(t&&t.name) TOOL_KIND[t.name]={kind:catKind(t.cat), field:null}; }); }
@@ -2917,6 +2925,14 @@ function buildModel(){
         "Test it on real work and fix what is off"
       ],
       note:"The build prompt: "+AGENT_PROMPT});
+    S.push({kind:"content", part:"p3", title:"Assistant Agents: AI That Acts For You",
+      bullets:[
+        "An agent takes action. An assistant takes action on your behalf",
+        "Examples: Muse, ChatGPT Dots, Claude Duet, Gemini Tasks, Grok Bot",
+        "Give it context, tell it what to do, and tell it when to stop and what done looks like",
+        "Then iterate: check the result, adjust, and run it again"
+      ],
+      note:"Keep it simple. These are not automation platforms like Make or n8n. They are assistants that run errands across your apps and check with you before anything big goes out."});
   }
 
   if(on("automation")){
@@ -3019,6 +3035,7 @@ function genericToolUses(kind, tool, noun, nounPl){
     docintel:["Long "+noun+" documents nobody has time to read → ask them questions in plain language","Key points buried in dense files → the themes and facts with citations","Briefing someone on a stack of material → a summary in minutes"],
     builder:["A "+noun+" task that needs its own little tool → describe it and get a working app in minutes","A spreadsheet or doc everyone copies by hand → a simple app with a form and a result","An idea you cannot test without a developer → a clickable version you can show people today"],
     automation:["The same "+noun+" task done by hand every week → a workflow that runs itself","Copying data between the tools you use → output that flows automatically","Recurring deliverables rebuilt each time → built once, then run on schedule"],
+    assistant:["Errands and follow-ups eat your day → an always-on assistant that handles them and checks with you first","Email and calendar pile up while you work → it triages, drafts replies, and briefs you each morning","Tasks that hop across five apps → one assistant that works across them for you"],
     writing:[noun.charAt(0).toUpperCase()+noun.slice(1)+" content takes longer than it should → drafts in your voice, faster","Stuck between outline and finished piece → a polished draft from your outline","Tone drifts across everything you ship → consistent messaging from one guide"],
     image:["Waiting on a designer for simple visuals → on-brand graphics in minutes","Every "+noun+" post needs an image → visuals produced on demand","Spending budget before you see the idea → a quick visual concept to test first"],
     voice:["No time or studio to record audio → natural voice from a script","Scripts that never become finished audio → publish-ready audio fast","Spoken content that does not scale → narration on demand"]
@@ -3027,7 +3044,7 @@ function genericToolUses(kind, tool, noun, nounPl){
 }
 function stackRole(tool){
   const k = (TOOL_KIND[tool]||{}).kind;
-  const map = {llm:"your main writing and thinking engine",research:"your research and fact-finding",notetaker:"capturing every meeting",docintel:"reading your long documents",automation:"running work on autopilot",builder:"building apps and tools on the fly",writing:"fast content drafting",image:"visuals and media",voice:"audio and voice"};
+  const map = {llm:"your main writing and thinking engine",research:"your research and fact-finding",notetaker:"capturing every meeting",docintel:"reading your long documents",automation:"running work on autopilot",assistant:"handling errands and follow-ups for you",builder:"building apps and tools on the fly",writing:"fast content drafting",image:"visuals and media",voice:"audio and voice"};
   return map[k] || "a core part of your stack";
 }
 
@@ -3215,7 +3232,10 @@ function genWorkbookDoc(){
        +p("Give AI instructions and let it complete the task. The instructions are a four-part prompt plus rules. Build a working mini-app with Claude Artifacts or ChatGPT Canvas, or save standing instructions as a Claude Project, Custom GPT, or Gemini Gem. Agents like Claude Cowork run multi-step tasks across your files.")
        +p("<b>Try this one:</b> "+wbEsc(T.agent))
        +pbox("The app-builder prompt",AGENT_PROMPT)
-       +p("<b>Test it on real work.</b> Then fix what is off. It is a machine you direct, so the rules and the review are yours.");
+       +p("<b>Test it on real work.</b> Then fix what is off. It is a machine you direct, so the rules and the review are yours.")
+       +h2("Assistant agents: AI that acts for you")
+       +p("An agent takes action. An assistant takes action on your behalf. Tools like Muse, ChatGPT Dots, Claude Duet, Gemini Tasks, and Grok Bot run errands across your apps, like email, calendar, and research, and check with you before anything big goes out.")
+       +p("<b>How to hand one a job:</b> give it context, tell it what to do, and tell it when to stop and what done looks like. Then iterate. Check the result, adjust, and run it again.");
   }
 
   // AI vs automation, hand-offs, what to avoid
@@ -3290,6 +3310,7 @@ function genWorkbookDoc(){
     if(on("agents")) rows.push(["Claude Artifacts / ChatGPT Canvas","Building a quick working tool or mini-app from instructions."]);
     if(on("agents")||on("automation")) rows.push(["Lovable","Turning a proven idea into a real app other people log into."]);
     if(on("automation")) rows.push(["Zapier / Make","No-code, trigger-based flows: when X happens, do Y."],["n8n","Complex or self-hosted flows with AI steps inside."]);
+    if(on("agents")||on("automation")) rows.push(["Muse / ChatGPT Dots / Claude Duet / Gemini Tasks","An always-on assistant that runs errands across your apps and asks before it acts."]);
     body+=h1("Which tool for what")
        +'<table class="ct"><tr class="hd"><td>Tool</td><td>Reach for it when&hellip;</td></tr>'
        +rows.map(r=>'<tr><td class="tk">'+wbEsc(r[0])+'</td><td>'+wbEsc(r[1])+'</td></tr>').join("")
