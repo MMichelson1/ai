@@ -860,8 +860,8 @@ const DEFAULTS={
   events:[
     {name:'Workshop @ Sponsor Venue',rate:20,price:1000,qty:4,att:50,fixed:false,detail:'Sponsor provides venue \u00b7 F&B not included \u00b7 5:30\u20138:30pm'},
     {name:'Workshop @ AIC Venue',rate:20,price:1000,qty:10,att:50,fixed:false,detail:'Venue + F&B included \u00b7 5:30\u20138:30pm'},
-    /* Decided Nov 25, 2026: Online Workshop is a flat $750 base. */
-    {name:'Online Workshop',rate:0,price:750,qty:6,att:40,fixed:false,detail:'Sponsor platform \u00b7 targeted invitations \u00b7 1 hour'},
+    /* Dec 2, 2026: Online Workshop removed. Too cheap in small chapters, and it draws
+       people from outside the chapter instead of local members for the CRM. */
     {name:'Demo Night',rate:20,price:1000,qty:6,att:50,fixed:false,detail:'Up to 3 sponsors per night \u00b7 venue + F&B included'},
     {name:'Panel / Discussion',rate:20,price:1000,qty:4,att:50,fixed:false,detail:'Venue + F&B included \u00b7 5:30\u20138:30pm'},
     {name:'Private Dinner',rate:50,price:1000,qty:4,att:20,fixed:false,detail:'Premium \u00b7 selected invitations \u00b7 reservations handled'},
@@ -955,6 +955,8 @@ function migrateNov25(m,c){
     if(m.individual&&!m.individual.max&&Number(m.individual.amount)===25&&Number(m.individual.min)===10){m.individual.max=50;m.individual.detail=DEFAULTS.individual.detail;}
   }
   m.reprice1201=1;
+  /* Dec 2, 2026: Online Workshop is no longer offered. */
+  if(Array.isArray(m.events))m.events=m.events.filter(e=>e.name!=='Online Workshop');
   return m;
 }
 function saveCfg(){try{localStorage.setItem(CFG_KEY,JSON.stringify(cfg))}catch(e){}reportSetupOnce();}
