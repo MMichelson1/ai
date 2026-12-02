@@ -154,7 +154,7 @@ details.help p{margin:7px 0}
     <div>
       <div class="nm">The AI Collective</div>
       <h1 class="sb">Sponsor Campaign Generator</h1>
-      <a href="../" target="_blank" rel="noopener" style="font-size:12px;font-weight:600;color:inherit;opacity:.85">Sponsor Promotions Playbook ↗</a>
+      <a href="../" target="_blank" rel="noopener" style="font-size:12px;font-weight:600;color:inherit;opacity:.85">Sponsor Campaign Playbook ↗</a>
     </div>
   </div>
   <div class="modes">
@@ -415,7 +415,7 @@ for a year.</textarea>
 
   <div class="step hide" id="secHoliday">
     <h2>4 · Holiday card</h2>
-    <p class="hint" style="margin:0 0 11px">A seasonal thank-you that keeps your Chapter in front of people. Three to pick from: Thanksgiving, Happy Holidays, and Happy New Year. Each one shows up a few weeks ahead and goes away after its day passes.</p>
+    <p class="hint" style="margin:0 0 11px">A seasonal thank-you that keeps your Chapter in front of people. Pick from Giving Tuesday, Christmas, Hanukkah, Kwanzaa, Happy Holidays, and Happy New Year. Each one shows up a few weeks ahead and goes away after its day passes.</p>
     <label>Holiday</label>
     <select id="hoPick"></select>
     <div class="note hide" id="hoPrint"><b>Print this one this week.</b> Download the IG portrait size. It fits a standard 8.5 x 11 sheet. Put a copy on the check-in table at your Thanksgiving-week events, and post it too.</div>
@@ -1860,6 +1860,35 @@ const HOLIDAYS=[
    caps:['Happy Thanksgiving from The AI Collective {city}. We are thankful for every person who comes to our meetups and classes to learn, teach, and share.',
          'This week we are thankful for the people who show up. Every event we run in {city} is free, and we are thankful for any support that helps keep it that way.',
          'Grateful for our community in {city} this Thanksgiving. If your organization can help keep AI education free here, we would be thankful for the support.']},
+  {k:'givingtuesday', name:'Giving Tuesday (today only)', art:'heart', bg:0,
+   win:y=>{ const d=nthWeekday(y,10,4,4); const g=new Date(d.getFullYear(),d.getMonth(),d.getDate()+5); return [g,g]; },
+   head:'Happy Giving Tuesday.', acc:'Give free AI education to {city}.',
+   ask:'Support free AI education today.', cta:'Contact me 👇',
+   caps:['Today is Giving Tuesday. The AI Collective {city} runs free AI education every month, and local support is what keeps it free.',
+         'Happy Giving Tuesday from The AI Collective {city}. If your organization wants to give back locally, helping people learn AI is a great place to start.',
+         'On Giving Tuesday we are grateful for everyone who learns, teaches, and hosts with us in {city}. Local sponsors keep every event free.']},
+  {k:'christmas', name:'Merry Christmas', art:'town', bg:3,
+   win:y=>[D(y,10,20), D(y,11,25)],
+   head:'Merry Christmas.', acc:'A season for giving in {city}.',
+   ask:'Give the gift of AI education.', cta:'Contact me 👇',
+   caps:['Merry Christmas from The AI Collective {city}. It is a season for giving, and our free AI education runs on the support of local organizations.',
+         'Merry Christmas. Thank you to everyone who learned, taught, and hosted with us in {city} this year.',
+         'This Christmas, help keep AI education free in {city}. Local sponsors are the reason every event costs nothing to attend.']},
+  {k:'hanukkah', name:'Happy Hanukkah', art:'menorah', bg:2,
+   /* Hanukkah moves every year. Add each year's dates here: [first day, last day]. */
+   win:y=>{ const H={2026:[D(2026,11,4),D(2026,11,12)]}; const h=H[y]; return h?[D(y,10,20),h[1]]:[null,null]; },
+   head:'Happy Hanukkah.', acc:'Eight nights of light in {city}.',
+   ask:'Help keep AI education free.', cta:'Contact me 👇',
+   caps:['Happy Hanukkah from The AI Collective {city}. Wishing light and warmth to everyone who learns, teaches, and hosts with us.',
+         'Happy Hanukkah. Our events in {city} stay free every month, thanks to local organizations that support them.',
+         'Eight nights of light. Here is to a community in {city} that keeps learning together, and to the sponsors who keep it free.']},
+  {k:'kwanzaa', name:'Happy Kwanzaa', art:'kinara', bg:0,
+   win:y=>[D(y,11,1), D(y+1,0,1)],
+   head:'Happy Kwanzaa.', acc:'Celebrating community in {city}.',
+   ask:'Support free AI education here.', cta:'Contact me 👇',
+   caps:['Happy Kwanzaa from The AI Collective {city}. Collective work and shared purpose are what our community is built on.',
+         'Happy Kwanzaa. Thank you to everyone in {city} who learns, teaches, and builds with us.',
+         'This Kwanzaa we celebrate community. Local sponsors help keep every AI Collective event in {city} free.']},
   {k:'holidays', name:'Happy Holidays', art:'town', bg:3,
    win:y=>[D(y,10,20), D(y,11,31)],
    head:'Happy Holidays.', acc:'A season for giving in {city}.',
@@ -3074,6 +3103,20 @@ if(document.fonts&&document.fonts.ready){
   document.fonts.ready.then(draw);
   document.fonts.load('900 100px Inter').then(draw).catch(()=>{});
 }
+/* Prefill the Chapter from the Sponsor Campaign Playbook: ?chapter=augusta in the link,
+   or the Chapter last picked on the playbook (same site, same browser). Typing still wins. */
+(function prefillChapter(){
+  try{
+    const el=$('chapter'); if(!el||el.value.trim()) return;
+    let want=new URLSearchParams(location.search).get('chapter')||'';
+    if(!want){ try{ want=localStorage.getItem('aic-kit-chapter')||''; }catch(e){} }
+    want=want.trim(); if(!want) return;
+    const w=want.toLowerCase();
+    const name=LOGO_SETS.find(n=>n.toLowerCase()===w||logoSlug(n)===w);
+    if(!name) return;
+    el.value=name; el.dispatchEvent(new Event('input'));
+  }catch(e){}
+})();
 autoLogos();
 setMode(S.mode); setTimeout(draw,900);
 </script>

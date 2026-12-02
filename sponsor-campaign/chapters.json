@@ -1,1 +1,147 @@
-[{"name": "Atlanta", "region": "Georgia", "slug": "atlanta"}, {"name": "Athens", "region": "Georgia", "slug": "athens"}, {"name": "Augusta", "region": "Georgia", "slug": "augusta"}, {"name": "Cartersville", "region": "Georgia", "slug": "cartersville"}, {"name": "Cherokee", "region": "Georgia", "slug": "cherokee"}, {"name": "Dalton", "region": "Georgia", "slug": "dalton"}, {"name": "Douglasville", "region": "Georgia", "slug": "douglasville"}, {"name": "Fayetteville, GA", "region": "Georgia", "slug": "fayetteville-ga"}, {"name": "Gwinnett", "region": "Georgia", "slug": "gwinnett"}, {"name": "Macon", "region": "Georgia", "slug": "macon"}, {"name": "400North", "region": "Georgia", "slug": "400-north"}, {"name": "Chattanooga", "region": "Tennessee", "slug": "chattanooga"}, {"name": "Nashville", "region": "Tennessee", "slug": "nashville"}, {"name": "Birmingham", "region": "Alabama", "slug": "birmingham"}, {"name": "Huntsville", "region": "Alabama", "slug": "huntsville"}, {"name": "Montgomery", "region": "Alabama", "slug": "montgomery"}, {"name": "Louisville", "region": "Kentucky", "slug": "louisville"}, {"name": "Charlotte", "region": "Carolinas", "slug": "charlotte"}, {"name": "Research Triangle", "region": "Carolinas", "slug": "research-triangle"}, {"name": "Columbia", "region": "Carolinas", "slug": "columbia"}, {"name": "Pensacola", "region": "Florida", "slug": "pensacola"}, {"name": "Panama City", "region": "Florida", "slug": "panama-city"}, {"name": "Kennesaw", "region": "Georgia", "slug": "kennesaw"}, {"name": "Marietta", "region": "Georgia", "slug": "marietta"}, {"name": "Berea", "region": "Kentucky", "slug": "berea"}, {"name": "Fayetteville, NC", "region": "Carolinas", "slug": "fayetteville-nc"}, {"name": "Olive Branch", "region": "Mississippi", "slug": "olive-branch"}]
+[
+ {
+  "name": "Southeast",
+  "region": "Whole region",
+  "slug": "southeast"
+ },
+ {
+  "name": "The AI Collective",
+  "region": "Whole region",
+  "slug": "the-ai-collective"
+ },
+ {
+  "name": "Atlanta",
+  "region": "Georgia",
+  "slug": "atlanta"
+ },
+ {
+  "name": "Athens",
+  "region": "Georgia",
+  "slug": "athens"
+ },
+ {
+  "name": "Augusta",
+  "region": "Georgia",
+  "slug": "augusta"
+ },
+ {
+  "name": "Cartersville",
+  "region": "Georgia",
+  "slug": "cartersville"
+ },
+ {
+  "name": "Cherokee",
+  "region": "Georgia",
+  "slug": "cherokee"
+ },
+ {
+  "name": "Dalton",
+  "region": "Georgia",
+  "slug": "dalton"
+ },
+ {
+  "name": "Douglasville",
+  "region": "Georgia",
+  "slug": "douglasville"
+ },
+ {
+  "name": "Fayetteville, GA",
+  "region": "Georgia",
+  "slug": "fayetteville-ga"
+ },
+ {
+  "name": "Gwinnett",
+  "region": "Georgia",
+  "slug": "gwinnett"
+ },
+ {
+  "name": "Macon",
+  "region": "Georgia",
+  "slug": "macon"
+ },
+ {
+  "name": "400North",
+  "region": "Georgia",
+  "slug": "400-north"
+ },
+ {
+  "name": "Chattanooga",
+  "region": "Tennessee",
+  "slug": "chattanooga"
+ },
+ {
+  "name": "Nashville",
+  "region": "Tennessee",
+  "slug": "nashville"
+ },
+ {
+  "name": "Birmingham",
+  "region": "Alabama",
+  "slug": "birmingham"
+ },
+ {
+  "name": "Huntsville",
+  "region": "Alabama",
+  "slug": "huntsville"
+ },
+ {
+  "name": "Montgomery",
+  "region": "Alabama",
+  "slug": "montgomery"
+ },
+ {
+  "name": "Louisville",
+  "region": "Kentucky",
+  "slug": "louisville"
+ },
+ {
+  "name": "Charlotte",
+  "region": "Carolinas",
+  "slug": "charlotte"
+ },
+ {
+  "name": "Research Triangle",
+  "region": "Carolinas",
+  "slug": "research-triangle"
+ },
+ {
+  "name": "Columbia",
+  "region": "Carolinas",
+  "slug": "columbia"
+ },
+ {
+  "name": "Pensacola",
+  "region": "Florida",
+  "slug": "pensacola"
+ },
+ {
+  "name": "Panama City",
+  "region": "Florida",
+  "slug": "panama-city"
+ },
+ {
+  "name": "Kennesaw",
+  "region": "Georgia",
+  "slug": "kennesaw"
+ },
+ {
+  "name": "Marietta",
+  "region": "Georgia",
+  "slug": "marietta"
+ },
+ {
+  "name": "Berea",
+  "region": "Kentucky",
+  "slug": "berea"
+ },
+ {
+  "name": "Fayetteville, NC",
+  "region": "Carolinas",
+  "slug": "fayetteville-nc"
+ },
+ {
+  "name": "Olive Branch",
+  "region": "Mississippi",
+  "slug": "olive-branch"
+ }
+]
