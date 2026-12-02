@@ -857,6 +857,8 @@ const DEFAULTS={
   /* Nov 25, 2026: events are priced per person. Base = rate x attendees,
      then the chapter multiplier applies on top. rate 0 = use the flat price.
      OPEN QUESTION (Mark) items are marked; values are the brief's, not final. */
+  /* Dec 2, 2026: no scaled event sponsorship sells below this, so small chapters never sell a class for $100. */
+  evtFloor:500,
   events:[
     {name:'Workshop @ Sponsor Venue',rate:20,price:1000,qty:4,att:50,fixed:false,detail:'Sponsor provides venue \u00b7 F&B not included \u00b7 5:30\u20138:30pm'},
     {name:'Workshop @ AIC Venue',rate:20,price:1000,qty:10,att:50,fixed:false,detail:'Venue + F&B included \u00b7 5:30\u20138:30pm'},
@@ -895,7 +897,7 @@ function loadCfg(){
         awards:c.awards||JSON.parse(JSON.stringify(DEFAULTS.awards)),
         annual:c.annual||JSON.parse(JSON.stringify(DEFAULTS.annual)),
         events:c.events||JSON.parse(JSON.stringify(DEFAULTS.events)),
-        individual:{...DEFAULTS.individual,...c.individual}};
+        individual:{...DEFAULTS.individual,...c.individual},evtFloor:(c.evtFloor??DEFAULTS.evtFloor)};
       // Migrate the old single chapter photo into the up-to-3 photo array.
       // Size bands are now ONE table: [under, mult, region%, close%].
       if(!Array.isArray(merged.multsC)||merged.multsC.some(b=>b.length<4))
@@ -1379,9 +1381,11 @@ function eventBase(e){
   const r=Number(e.rate)||0, a=Number(e.att)||0;
   return (r>0&&a>0)?r*a:(Number(e.price)||0);
 }
+function eventFloor(){const f=Number(cfg.evtFloor??DEFAULTS.evtFloor);return isNaN(f)?0:f;}
 function eventPrice(i){
   const e=cfg.events[i], b=eventBase(e);
-  return e.fixed?Math.round(b):Math.round(b*mult());
+  if(e.fixed)return Math.round(b);
+  return Math.max(Math.round(b*mult()), eventFloor());
 }
 function tierIsOver(i){const o=(cfg.chapter.tierOver||{})[i];return o!==undefined&&o!==null&&o!=='';}
 function setTierOver(i,v){
@@ -1439,7 +1443,7 @@ function renderCalc(){
         `<button class="chip ${i===calcEvt?'on':''}" onclick="calcEvt=${i};renderCalc()">${esc(e.name)}</button>`).join('')}</div>
       ${(m!==1&&!ev.fixed)?`<div class="ibox brand">${multNote(m)}</div>`:''}
       <div class="statrow">
-        <div class="stat"><div class="v num">${fmt(adj)}</div><div class="l">${t('price')}${(m!==1&&!ev.fixed)?` · ${t('base')} ${fmt(eventBase(ev))}`:''}${Number(ev.rate)>0?` · ${fmt(ev.rate)} ${t('per_person')}`:''}</div></div>
+        <div class="stat"><div class="v num">${fmt(adj)}</div><div class="l">${t('price')}${(m!==1&&!ev.fixed)?` · ${t('base')} ${fmt(eventBase(ev))}`:''}${(!ev.fixed&&adj===eventFloor()&&Math.round(eventBase(ev)*m)<eventFloor())?` · ${fmt(eventFloor())} minimum`:''}${Number(ev.rate)>0?` · ${fmt(ev.rate)} ${t('per_person')}`:''}</div></div>
         <div class="stat"><div class="v num">${ev.qty}</div><div class="l">${t('spots')} ${t('per_year')}</div></div>
         <div class="stat"><div class="v num">~${esc(ev.att)}</div><div class="l">${t('attendees')}</div></div>
       </div>
@@ -2190,7 +2194,7 @@ function renderEvents(){
         <td class="r num">${e.qty}</td><td class="r num">${e.att?('~'+e.att):'—'}</td>
         <td class="r"><button class="btn btn-ghost" onclick="addEvt(${i})">＋</button></td></tr>`).join('')}
       </tbody></table></div>
-    <p style="color:var(--mut);font-size:11.5px;margin-top:10px">Event prices start from a per-person rate times expected attendees: $20 a person for standard events and hackathons, and $50 for premium rooms (private dinner, private social). Then they scale with chapter size, the same way annual tiers do. The newsletter ad is a flat $500.</p>
+    <p style="color:var(--mut);font-size:11.5px;margin-top:10px">Event prices start from a per-person rate times expected attendees: $20 a person for standard events and hackathons, and $50 for premium rooms (private dinner, private social). No event sponsorship sells for less than $500. Then they scale with chapter size, the same way annual tiers do. The newsletter ad is a flat $500.</p>
   </div>
   <div class="panel">
     <div class="eyebrow">In-kind sponsorships</div>
@@ -2657,6 +2661,8 @@ function renderSettings(){
       <td><input style="min-width:220px" value="${esc(e.detail)}" onchange="cfg.events[${i}].detail=this.value;saveCfg()"></td>
     </tr>`).join('')}</tbody></table>
     <p style="color:var(--mut);font-size:11.5px;margin-top:8px">Base price = rate per person x attendees. Set the rate to 0 to type a flat base price instead. The chapter multiplier applies on top unless Fixed is checked.</p>
+    <div class="fg" style="max-width:260px;margin-top:10px"><label>Event minimum (USD)</label><input type="number" min="0" value="${eventFloor()}" onchange="cfg.evtFloor=Number(this.value)||0;saveCfg();renderEvents()"></div>
+    <p style="color:var(--mut);font-size:11.5px;margin-top:6px">No scaled event sponsorship sells for less than this. Fixed items like the newsletter ad keep their own price.</p>
   </div></details>
   <details><summary>Member Supporter (individuals)</summary><div class="inner">
     <div class="grid3">
@@ -2808,7 +2814,7 @@ function importCfg(inp){
       inkind:c.inkind||DEFAULTS.inkind,awards:c.awards||DEFAULTS.awards,
       multsC:c.multsC||DEFAULTS.multsC,multsR:c.multsR||DEFAULTS.multsR,
       annual:c.annual||DEFAULTS.annual,events:c.events||DEFAULTS.events,
-      individual:{...DEFAULTS.individual,...c.individual}};
+      individual:{...DEFAULTS.individual,...c.individual},evtFloor:(c.evtFloor??DEFAULTS.evtFloor)};
     migrateNov25(cfg,c);
     saveCfg();rerenderAll();syncLangSel();}catch(e){alert('Invalid configuration file.');}};
   r.readAsText(f);inp.value='';
