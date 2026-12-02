@@ -820,7 +820,7 @@ const DEFAULTS={
   ],
   /* Nov 25, 2026: entry level for individual members (not companies).
      Flat amount, never multiplied. OPEN QUESTION (Mark) #7: $25 named, $10 floor. */
-  individual:{name:'Member Supporter', amount:25, min:10, detail:'For individual members who want to chip in. Flat amount at every chapter size.'},
+  individual:{name:'Member Supporter', amount:25, min:10, max:50, detail:'For individual members who want to chip in: $10, $25, or $50. Flat amount at every chapter size.'},
   /* Pass-through at cost: no margin, never commissionable. */
   awards:[
     {name:'Hackathon awards / prize pool', price:2500, detail:'Prize money for hackathon winners. Passed through at cost \u2014 offered to existing event or annual sponsors.'}
@@ -860,7 +860,7 @@ const DEFAULTS={
   events:[
     {name:'Workshop @ Sponsor Venue',rate:20,price:1000,qty:4,att:50,fixed:false,detail:'Sponsor provides venue \u00b7 F&B not included \u00b7 5:30\u20138:30pm'},
     {name:'Workshop @ AIC Venue',rate:20,price:1000,qty:10,att:50,fixed:false,detail:'Venue + F&B included \u00b7 5:30\u20138:30pm'},
-    /* OPEN QUESTION (Mark) #3: online flat $750 base vs $20/person ($800). */
+    /* Decided Nov 25, 2026: Online Workshop is a flat $750 base. */
     {name:'Online Workshop',rate:0,price:750,qty:6,att:40,fixed:false,detail:'Sponsor platform \u00b7 targeted invitations \u00b7 1 hour'},
     {name:'Demo Night',rate:20,price:1000,qty:6,att:50,fixed:false,detail:'Up to 3 sponsors per night \u00b7 venue + F&B included'},
     {name:'Panel / Discussion',rate:20,price:1000,qty:4,att:50,fixed:false,detail:'Venue + F&B included \u00b7 5:30\u20138:30pm'},
@@ -872,8 +872,9 @@ const DEFAULTS={
     {name:'Pitch Night',rate:20,price:2000,qty:2,att:100,fixed:false,detail:'3 sponsors per night \u00b7 venue + F&B included'},
     /* OPEN QUESTION (Mark) #2: light social at $20/person, $1,000 base (was $750). */
     {name:'Vibe Night',rate:20,price:1000,qty:12,att:50,fixed:false,detail:'Up to 2 sponsors per night \u00b7 attendee-paid F&B'},
-    /* OPEN QUESTIONS (Mark) #4 and #5: $7/person = $350 base, no event floor today. */
-    {name:'Hackathon',rate:7,price:350,qty:6,att:50,fixed:false,detail:'Up to 4 sponsors \u00b7 Saturday 10am\u20133pm \u00b7 venue + F&B included'},
+    /* Decided Nov 27, 2026: hackathon is $20/person no matter what ($1,000 base for 50).
+       OPEN QUESTION (Mark) #5: no event floor today. */
+    {name:'Hackathon',rate:20,price:1000,qty:6,att:50,fixed:false,detail:'Up to 4 sponsors \u00b7 Saturday 10am\u20133pm \u00b7 venue + F&B included'},
     /* OPEN QUESTION (Mark) #6: tour rate $20 (now the standard rate) or $15. */
     {name:'Vendor Tour Stop',rate:20,price:1200,qty:6,att:60,fixed:false,detail:'Turnkey city stop for vendor roadshows: venue, AV, promotion, curated audience, registration list'},
     {name:'Newsletter Ad',rate:0,price:500,qty:12,att:0,fixed:true,detail:'Your ad in the chapter newsletter \u2014 $500 per send, not scaled'}
@@ -948,6 +949,12 @@ function migrateNov25(m,c){
   }
   m.reprice1125=1;
   if(!m.individual)m.individual={...DEFAULTS.individual};
+  /* Dec 1, 2026: hackathon $7 -> $20 per person; Member Supporter is $10 / $25 / $50. */
+  if(!(c&&c.reprice1201)){
+    (m.events||[]).forEach(e=>{if(e.name==='Hackathon'&&Number(e.rate)===7){e.rate=20;e.price=1000;}});
+    if(m.individual&&!m.individual.max&&Number(m.individual.amount)===25&&Number(m.individual.min)===10){m.individual.max=50;m.individual.detail=DEFAULTS.individual.detail;}
+  }
+  m.reprice1201=1;
   return m;
 }
 function saveCfg(){try{localStorage.setItem(CFG_KEY,JSON.stringify(cfg))}catch(e){}reportSetupOnce();}
@@ -1648,7 +1655,7 @@ function senderOf(){
 function defaultLetter(){
   const ch=cfg.chapter.name||'our chapter';
   return 'Thank you for your interest in supporting '+ch+' and The AI Collective. We run free, in-person AI education for working professionals in our community every month, and sponsors like you are what keep it free.\n\n'
-    +'This proposal sets out the sponsorship we discussed: what you receive, when it happens, and what it costs. Every item can be adjusted, and in-kind support such as a venue or food and beverage is always welcome.\n\n'
+    +'This proposal sets out the sponsorship we discussed: what you receive, when it happens, and what it costs. Every item can be adjusted.\n\n'
     +'We appreciate your support and look forward to working with you.';
 }
 function fmtDate(iso){
@@ -1693,11 +1700,10 @@ function proposalDoc(){
         <tr class="doc-total"><td colspan="3">${t('total')}</td><td class="r num">${fmt(net)}</td></tr>
       </tbody></table></div>
       ${save>0?`<p style="margin-top:8px"><span class="badge ok num">${t('savings')}: ${fmt(save)}</span></p>`:''}
-      <h3>${t('inkind_t')}</h3>
-      ${(prop.inkind||[]).length?`<div class="tblwrap"><table class="tbl"><thead><tr><th>${t('inkind_type')}</th><th>${t('inkind_desc')}</th><th class="r">${t('inkind_val')}</th></tr></thead>
+      ${(prop.inkind||[]).length?`<h3>${t('inkind_t')}</h3><div class="tblwrap"><table class="tbl"><thead><tr><th>${t('inkind_type')}</th><th>${t('inkind_desc')}</th><th class="r">${t('inkind_val')}</th></tr></thead>
       <tbody>${prop.inkind.map(k=>`<tr><td><strong>${esc(k.type)}</strong></td><td>${esc(k.desc)}</td><td class="r num">${fmt(k.est)}</td></tr>`).join('')}</tbody></table></div>
       <p style="color:var(--mut);font-size:11.5px;margin-top:6px">${t('inkind_excl')}</p>`
-      :`<p>${t('inkind_p')}.</p>`}
+      :''}
       ${prop.notes?`<h3>${t('prop_notes')}</h3><p>${esc(prop.notes)}</p>`:''}
       <h3>${t('agr_title').split('&')[0]}</h3>
       <p>${t('prop_terms')}</p>
@@ -2166,7 +2172,7 @@ function renderAnnual(){
 function memberSupporterBox(){
   const ind=cfg.individual||DEFAULTS.individual;
   if(!ind||!ind.name)return '';
-  return `<div class="ibox brand" style="margin-top:12px"><strong>${esc(ind.name)}</strong> \u00b7 ${fmt(ind.amount)}${Number(ind.min)&&Number(ind.min)<Number(ind.amount)?` (${t('from')} ${fmt(ind.min)})`:''}<br><span style="font-size:11.5px">${esc(ind.detail)}</span></div>`;
+  return `<div class="ibox brand" style="margin-top:12px"><strong>${esc(ind.name)}</strong> \u00b7 ${[...new Set([ind.min,ind.amount,ind.max].map(Number).filter(v=>v>0))].sort((a,b)=>a-b).map(fmt).join(' / ')}<br><span style="font-size:11.5px">${esc(ind.detail)}</span></div>`;
 }
 function renderEvents(){
   const m=mult();
@@ -2182,11 +2188,11 @@ function renderEvents(){
         <td class="r num">${e.qty}</td><td class="r num">${e.att?('~'+e.att):'—'}</td>
         <td class="r"><button class="btn btn-ghost" onclick="addEvt(${i})">＋</button></td></tr>`).join('')}
       </tbody></table></div>
-    <p style="color:var(--mut);font-size:11.5px;margin-top:10px">Event prices start from a per-person rate times expected attendees: $20 a person for standard events, $50 for premium rooms (private dinner, private social), $7 for a hackathon. Then they scale with chapter size, the same way annual tiers do. The newsletter ad is a flat $500.</p>
+    <p style="color:var(--mut);font-size:11.5px;margin-top:10px">Event prices start from a per-person rate times expected attendees: $20 a person for standard events and hackathons, and $50 for premium rooms (private dinner, private social). Then they scale with chapter size, the same way annual tiers do. The newsletter ad is a flat $500.</p>
   </div>
   <div class="panel">
     <div class="eyebrow">In-kind sponsorships</div>
-    <p style="color:var(--mut);font-size:12px;margin:0 0 12px">In-kind is welcome on every proposal. A sponsor can give a venue, food and beverage, an experience, or anything else instead of cash. In-kind sponsors are recognized by type, not slotted into a cash tier. <strong>No cash changes hands, so no commission is paid</strong> and nothing is booked to either account.</p>
+    <p style="color:var(--mut);font-size:12px;margin:0 0 12px">In-kind is welcome, and the website explains it. It goes on a proposal only when a sponsor offers it. A sponsor can give a venue, food and beverage, an experience, or anything else instead of cash. In-kind sponsors are recognized by type, not slotted into a cash tier. <strong>No cash changes hands, so no commission is paid</strong> and nothing is booked to either account.</p>
     <div class="tblwrap"><table class="tbl">
       <thead><tr><th>${t('item')}</th><th class="r">Recognition value</th><th>Detail</th></tr></thead>
       <tbody>${(cfg.inkind||[]).map(k=>`<tr>
@@ -2655,6 +2661,7 @@ function renderSettings(){
       <div class="fg"><label>Name</label><input value="${esc((cfg.individual||{}).name||'')}" onchange="cfg.individual.name=this.value;saveCfg()"></div>
       <div class="fg"><label>Named amount (USD, flat)</label><input type="number" min="0" value="${(cfg.individual||{}).amount||0}" onchange="cfg.individual.amount=Number(this.value)||0;saveCfg()"></div>
       <div class="fg"><label>Floor (USD)</label><input type="number" min="0" value="${(cfg.individual||{}).min||0}" onchange="cfg.individual.min=Number(this.value)||0;saveCfg()"></div>
+      <div class="fg"><label>Top (USD)</label><input type="number" min="0" value="${(cfg.individual||{}).max||0}" onchange="cfg.individual.max=Number(this.value)||0;saveCfg()"></div>
       <div class="fg full"><label>Detail</label><input value="${esc((cfg.individual||{}).detail||'')}" onchange="cfg.individual.detail=this.value;saveCfg()"></div>
     </div>
     <p style="color:var(--mut);font-size:11.5px;margin-top:8px">For individual members, not companies. Never multiplied by chapter size.</p>
