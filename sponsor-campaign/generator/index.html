@@ -415,7 +415,7 @@ for a year.</textarea>
 
   <div class="step hide" id="secHoliday">
     <h2>4 · Holiday card</h2>
-    <p class="hint" style="margin:0 0 11px">A seasonal thank-you that keeps your Chapter in front of people. Pick from Giving Tuesday, Christmas, Hanukkah, Kwanzaa, Happy Holidays, and Happy New Year. Each one shows up a few weeks ahead and goes away after its day passes.</p>
+    <p class="hint" style="margin:0 0 11px">A seasonal thank-you that keeps your Chapter in front of people. Pick from Tax-deductible giving, Giving Tuesday, Christmas, Hanukkah, Kwanzaa, Happy Holidays, and Happy New Year. Each one shows up a few weeks ahead and goes away after its day passes.</p>
     <label>Holiday</label>
     <select id="hoPick"></select>
     <div class="note hide" id="hoPrint"><b>Print this one this week.</b> Download the IG portrait size. It fits a standard 8.5 x 11 sheet. Put a copy on the check-in table at your Thanksgiving-week events, and post it too.</div>
@@ -1860,6 +1860,15 @@ const HOLIDAYS=[
    caps:['Happy Thanksgiving from The AI Collective {city}. We are thankful for every person who comes to our meetups and classes to learn, teach, and share.',
          'This week we are thankful for the people who show up. Every event we run in {city} is free, and we are thankful for any support that helps keep it that way.',
          'Grateful for our community in {city} this Thanksgiving. If your organization can help keep AI education free here, we would be thankful for the support.']},
+  {k:'yeargiving', name:'Tax-deductible giving', art:'heart', bg:0,
+   /* Dec 2, 2026: The AI Collective giving campaign (aicollective.com/donate). Gifts are US tax-deductible
+      through fiscal sponsor University Impact while the federal 501(c)(3) is in process. Nothing is paid on donations. */
+   win:y=>[D(y,11,2), D(y+1,0,31)],
+   head:'Give where you learn.', acc:'Tax-deductible gifts keep AI education free in {city}.',
+   ask:'Name your chapter when you give.', cta:'aicollective.com/donate',
+   caps:['Thinking about tax deductions? Give to The AI Collective, the human side of AI. Gifts are tax-deductible in the US through our fiscal sponsor, University Impact. Name {city} in the donation note and your gift stays here, or give to our global mission. aicollective.com/donate',
+         'The AI Collective {city} runs free AI education every month. A tax-deductible gift keeps it free for everyone who wants to learn. One-time, monthly, or annual. aicollective.com/donate',
+         'We are the human side of AI, helping people learn and thrive in the age of AI. Your gift is tax-deductible in the US. Put {city} in the donation note to support your local chapter. aicollective.com/donate']},
   {k:'givingtuesday', name:'Giving Tuesday (today only)', art:'heart', bg:0,
    win:y=>{ const d=nthWeekday(y,10,4,4); const g=new Date(d.getFullYear(),d.getMonth(),d.getDate()+5); return [g,g]; },
    head:'Happy Giving Tuesday.', acc:'Give free AI education to {city}.',
