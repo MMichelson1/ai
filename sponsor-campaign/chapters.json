@@ -90,6 +90,11 @@
   "slug": "montgomery"
  },
  {
+  "name": "Muscle Shoals",
+  "region": "Alabama",
+  "slug": "muscle-shoals"
+ },
+ {
   "name": "Louisville",
   "region": "Kentucky",
   "slug": "louisville"
@@ -128,6 +133,11 @@
   "name": "Marietta",
   "region": "Georgia",
   "slug": "marietta"
+ },
+ {
+  "name": "Albany, GA",
+  "region": "Georgia",
+  "slug": "albany-ga"
  },
  {
   "name": "Berea",
