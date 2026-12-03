@@ -146,6 +146,7 @@ footer .thanks{font-family:"Spectral",Georgia,serif;font-size:22px;font-weight:6
   <a class="mode on" href="#what">What it is</a>
   <a class="mode" href="#lanes">Two lanes</a>
   <a class="mode" href="#how">How to use it</a>
+  <a class="mode" href="#give">Donations</a>
   <a class="mode" href="#who">Who we need</a>
   <a class="mode" href="#banner">The banner</a>
   <a class="mode" href="#post">How to post</a>
@@ -208,7 +209,16 @@ footer .thanks{font-family:"Spectral",Georgia,serif;font-size:22px;font-weight:6
     <p>If you find the lead and close it yourself, you earn 15 percent total.</p>
     <p style="margin:0"><b>Payment.</b> Sponsors pay through a secure Mercury payment link that the regional office puts on the invoice. No one sends or accepts bank account numbers. When a sponsor is ready to pay, flag the lead as ready to close in the referral form.</p>
   </div>
-  <p class="muted">Nonprofit support is welcome too. Send those leads through the referral form. Nothing is paid on 501(c)(3) money.</p>
+</section>
+
+<section id="give">
+  <h2>Donations are welcome too, and they are tax-deductible</h2>
+  <div class="card">
+    <p>Some people and organizations would rather give than sponsor. Now they can, any time of year, and year-end is an especially good time for it. Gifts to The AI Collective are tax-deductible in the US through our fiscal sponsor, University Impact, while our own federal 501(c)(3) is in process. Gifts can be one-time, monthly, or annual.</p>
+    <p>Donors choose where the money goes. If they name your chapter in the donation note, the gift supports your chapter. If they leave it blank, it supports our global mission: helping people learn and thrive in the age of AI. We are the human side of AI.</p>
+    <p>Send donors straight to <a href="https://aicollective.com/donate" target="_blank" rel="noopener"><b>aicollective.com/donate</b></a>. The generator has two Tax-deductible giving cards you can post any time of year.</p>
+    <p class="muted" style="margin:0">Donations are not sponsorships, so nothing is paid on 501(c)(3) money. No commission on gifts.</p>
+  </div>
 </section>
 
 <section id="who">
@@ -260,7 +270,7 @@ footer .thanks{font-family:"Spectral",Georgia,serif;font-size:22px;font-weight:6
     <li>
       <h3>Pick a card and a message</h3>
       <p><b>Headshot card.</b> Your photo, name, title, and organization, with a short two-line message. Pick one of 30-plus messages or write your own.</p>
-      <p><b>Holiday card.</b> Happy Holidays and Happy New Year, each with its own picture and message. They show up only in their season.</p>
+      <p><b>Holiday and giving cards.</b> Christmas, Hanukkah, Kwanzaa, Happy Holidays, Happy New Year, and Tax-deductible giving, each with its own picture and message. They show up only in their season.</p>
       <p><b>Luma card.</b> A simple sponsor ask to drop into any Luma event. Whoever runs the event gets the lead.</p>
       <p>Every card comes with post text to copy into your post.</p>
     </li>
@@ -359,7 +369,7 @@ fetch('chapters.json').then(r=>r.json()).then(d=>{
 const pills=[...document.querySelectorAll('.mode')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){
   pills.forEach(p=>p.classList.toggle('on',p.getAttribute('href')==='#'+e.target.id)); } }),{rootMargin:'-40% 0px -55% 0px'});
-['what','lanes','how','who','banner','post'].forEach(id=>{ const el=$(id); if(el) io.observe(el); });
+['what','lanes','how','give','who','banner','post'].forEach(id=>{ const el=$(id); if(el) io.observe(el); });
 </script>
 
 </body></html>
