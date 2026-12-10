@@ -143,5 +143,15 @@
   "name": "Olive Branch",
   "region": "Mississippi",
   "slug": "olive-branch"
+ },
+ {
+  "name": "Albany",
+  "region": "Georgia",
+  "slug": "albany"
+ },
+ {
+  "name": "Muscle Shoals",
+  "region": "Alabama",
+  "slug": "muscle-shoals"
  }
 ]

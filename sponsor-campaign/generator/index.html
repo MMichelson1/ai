@@ -882,15 +882,15 @@ const REGION_STATS = {
   /* Southeast replaces South Central and includes the Carolinas (Nov 2026).
      Region members = old South Central 5,529 + Carolinas 570. Replace with the
      platform's unique Southeast count when it is pulled. */
-  'Southeast': {members:6439, chapters:{   // 27 Chapters (Nov 26, 2026)
+  'Southeast': {members:6439, chapters:{   // 29 Chapters (Albany and Muscle Shoals added Dec 3, 2026)
     /* Georgia */
     'Atlanta':5050, 'Athens':38, 'Augusta':42, 'Cartersville':null, 'Cherokee':1454, 'Dalton':98,
-    'Douglasville':58, 'Fayetteville, GA':973, 'Gwinnett':2341, 'Kennesaw':null, 'Macon':174,
+    'Albany':null, 'Douglasville':58, 'Fayetteville, GA':973, 'Gwinnett':2341, 'Kennesaw':null, 'Macon':174,
     'Marietta':null, '400North':null,
     /* Tennessee */
     'Chattanooga':232, 'Nashville':null,
     /* Alabama */
-    'Birmingham':null, 'Huntsville':null, 'Montgomery':null,
+    'Birmingham':null, 'Huntsville':null, 'Montgomery':null, 'Muscle Shoals':null,
     /* Kentucky */
     'Louisville':null, 'Berea':null,
     /* Mississippi */
@@ -956,9 +956,9 @@ function chapterLookup(name){
 }
 /* Official Chapter logos ship with this page in logos/. Picking a Chapter loads
    its White and Color logos. Uploading your own still replaces them. */
-const LOGO_SETS=['Atlanta','Athens','Augusta','Cartersville','Cherokee','Dalton','Douglasville',
+const LOGO_SETS=['Atlanta','Athens','Albany','Augusta','Cartersville','Cherokee','Dalton','Douglasville',
   'Fayetteville, GA','Gwinnett','Kennesaw','Macon','Marietta','400North','Chattanooga','Nashville',
-  'Birmingham','Huntsville','Montgomery','Louisville','Berea','Olive Branch','Charlotte','Research Triangle','Columbia',
+  'Birmingham','Huntsville','Montgomery','Muscle Shoals','Louisville','Berea','Olive Branch','Charlotte','Research Triangle','Columbia',
   'Fayetteville, NC','Pensacola','Panama City','Southeast','The AI Collective'];
 /* Chapters listed but not running yet. They show "coming soon" in the list. */
 const COMING_SOON={};
