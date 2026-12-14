@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T10:05:38.585Z",
+  "generatedAt": "2026-12-14T01:39:13.955Z",
   "sample": false,
   "markets": {
     "atlanta": {
@@ -21,7 +21,7 @@
       "aic": true,
       "status": "ok",
       "count": 5,
-      "lastChecked": "2026-12-10T10:05:38.586Z",
+      "lastChecked": "2026-12-14T01:39:13.956Z",
       "note": ""
     },
     {
@@ -32,7 +32,7 @@
       "aic": false,
       "status": "needs-setup",
       "count": 0,
-      "lastChecked": "2026-12-10T10:05:39.679Z",
+      "lastChecked": "2026-12-14T01:39:16.758Z",
       "note": "Get the section's public iCal feed URL from events.vtools.ieee.org (Events → Export/iCal for the Atlanta Section), paste it into 'url', then set enabled:true."
     },
     {
@@ -43,7 +43,7 @@
       "aic": false,
       "status": "needs-setup",
       "count": 0,
-      "lastChecked": "2026-12-10T10:05:39.679Z",
+      "lastChecked": "2026-12-14T01:39:16.758Z",
       "note": "Any Meetup group exposes an iCal feed at https://www.meetup.com/<group-slug>/events/ical/ — add one source entry per local AI group and set enabled:true."
     },
     {
@@ -54,7 +54,7 @@
       "aic": false,
       "status": "needs-setup",
       "count": 0,
-      "lastChecked": "2026-12-10T10:05:39.679Z",
+      "lastChecked": "2026-12-14T01:39:16.758Z",
       "note": "Most university event calendars (Localist, Google Calendar) publish an ICS feed — paste it here. AI keyword filtering is applied automatically."
     },
     {
@@ -65,7 +65,7 @@
       "aic": false,
       "status": "needs-setup",
       "count": 0,
-      "lastChecked": "2026-12-10T10:05:39.679Z",
+      "lastChecked": "2026-12-14T01:39:16.758Z",
       "note": "Eventbrite retired public event search; per-organizer listings work via their free API. Add EVENTBRITE_TOKEN as a repo secret and organizer IDs here — see README."
     },
     {
@@ -76,7 +76,7 @@
       "aic": false,
       "status": "manual",
       "count": 0,
-      "lastChecked": "2026-12-10T10:05:39.679Z",
+      "lastChecked": "2026-12-14T01:39:16.758Z",
       "note": "LinkedIn and Facebook publish no feeds. Chapter leads add validated in-person events to data/manual-events.json via pull request; each entry must link to a live listing on a trusted site."
     },
     {
@@ -86,49 +86,30 @@
       "type": "luma-calendar",
       "aic": true,
       "status": "ok",
-      "count": 5,
-      "lastChecked": "2026-12-10T10:05:39.679Z",
+      "count": 6,
+      "lastChecked": "2026-12-14T01:39:16.758Z",
       "note": ""
     }
   ],
   "events": [
-    {
-      "id": "evt-EfobJsTLT0IiXV0@events.lu.ma",
-      "title": "Builders Night: ATL",
-      "start": "2026-12-10T23:00:00.000Z",
-      "end": "2026-12-11T00:00:00.000Z",
-      "allDay": false,
-      "tz": "America/New_York",
-      "location": "RenderATL HQ & Tech Lounge, 90 Broad St SW Suite B, Atlanta, GA 30303, USA",
-      "lat": 33.7520272,
-      "lon": -84.39280839999999,
-      "organizer": "The AI Collective — Atlanta",
-      "url": "https://lu.ma/aicatl",
-      "sourceDomain": "lu.ma",
-      "aic": true,
-      "type": "meetup",
-      "price": "check",
-      "capacity": null,
-      "market": "atlanta"
-    },
     {
       "id": "evt-0B4CqtfE3iUtXDu@events.lu.ma",
       "title": "Grounds for Discussion",
       "start": "2026-12-15T12:30:00.000Z",
       "end": "2026-12-15T14:00:00.000Z",
       "allDay": false,
-      "tz": null,
+      "tz": "America/New_York",
       "location": "Hendershot's, 237 Prince Ave, Athens, GA 30601, USA",
       "lat": 33.9601889,
       "lon": -83.3827647,
-      "organizer": "The AI Collective",
-      "url": "https://lu.ma/genai-collective",
+      "organizer": "The AI Collective — Atlanta",
+      "url": "https://lu.ma/aicatl",
       "sourceDomain": "lu.ma",
       "aic": true,
       "type": "panel",
       "price": "check",
       "capacity": null,
-      "market": "global"
+      "market": "atlanta"
     },
     {
       "id": "evt-npDLEed8rF4Yf5s@events.lu.ma",
@@ -167,6 +148,25 @@
       "price": "check",
       "capacity": null,
       "market": "atlanta"
+    },
+    {
+      "id": "evt-qoIEsEUNt5yKjpw@events.lu.ma",
+      "title": "Building with AI - Show & Tell December 16 (w/ The AI Collective)",
+      "start": "2026-12-16T23:00:00.000Z",
+      "end": "2026-12-17T01:30:00.000Z",
+      "allDay": false,
+      "tz": null,
+      "location": "Serendipity Labs - Stamford, 700 Canal St First Floor, Stamford, CT 06902, USA",
+      "lat": 41.0446451,
+      "lon": -73.53203479999999,
+      "organizer": "The AI Collective",
+      "url": "https://lu.ma/genai-collective",
+      "sourceDomain": "lu.ma",
+      "aic": true,
+      "type": "demo night",
+      "price": "check",
+      "capacity": null,
+      "market": "global"
     },
     {
       "id": "evt-h4cRuQyBaQaijEB@events.lu.ma",
